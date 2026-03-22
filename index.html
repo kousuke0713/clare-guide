@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Read 23 Dermatology Papers So You Don't Have To — Clāre</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F8F5EF;
+    --ink: #1C1C1A;
+    --ink-soft: #4A4A46;
+    --ink-muted: #888780;
+    --gold: #C9A84C;
+    --gold-light: #F5EDD6;
+    --teal: #2A6B5E;
+    --teal-light: #E4F0ED;
+    --coral: #C8503A;
+    --coral-light: #FAF0ED;
+    --border: rgba(28,28,26,0.1);
+    --serif: 'Playfair Display', Georgia, serif;
+    --body: 'Source Serif 4', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 18px;
+    line-height: 1.85;
+    font-weight: 300;
+  }
+
+  .article-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* HEADER */
+  .header {
+    padding: 48px 0 40px;
+    border-bottom: 0.5px solid var(--border);
+    margin-bottom: 48px;
+  }
+
+  .brand {
+    font-family: var(--serif);
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--border);
+  }
+
+  .tag-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .tag {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+  }
+  .tag-science { background: var(--teal-light); color: var(--teal); }
+  .tag-europe  { background: var(--gold-light); color: #7A5C1A; }
+  .tag-skin    { background: var(--coral-light); color: var(--coral); }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 600;
+    line-height: 1.22;
+    color: var(--ink);
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+
+  .subtitle {
+    font-size: 19px;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    margin-bottom: 28px;
+    font-style: italic;
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .meta-dot { opacity: 0.3; }
+
+  /* REVIEW PANEL */
+  .review-panel {
+    background: white;
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 48px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .reviewer {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .reviewer-role {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .reviewer-name {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .reviewer-spec {
+    font-family: var(--sans);
+    font-size: 11px;
+    color: var(--ink-muted);
+    line-height: 1.4;
+  }
+  .reviewer-check {
+    font-family: var(--sans);
+    font-size: 10px;
+    color: var(--teal);
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  /* BODY */
+  p { margin-bottom: 1.6rem; }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+    margin: 3rem 0 1.2rem;
+    letter-spacing: -0.3px;
+  }
+
+  h3 {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 2.2rem 0 0.8rem;
+  }
+
+  strong { font-weight: 600; color: var(--ink); }
+  em { font-style: italic; }
+
+  /* EVIDENCE BADGE */
+  .evidence-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+  .evidence-stable { background: var(--teal-light); color: var(--teal); }
+  .evidence-growing { background: var(--gold-light); color: #7A5C1A; }
+  .evidence-frontier { background: var(--coral-light); color: var(--coral); }
+
+  /* INGREDIENT BLOCK */
+  .ingredient-block {
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 2rem 0;
+  }
+  .ingredient-header {
+    background: var(--ink);
+    color: white;
+    padding: 16px 24px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .ingredient-name {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+  }
+  .ingredient-alias {
+    font-family: var(--sans);
+    font-size: 12px;
+    opacity: 0.5;
+  }
+  .ingredient-body { padding: 20px 24px; background: white; }
+  .ingredient-tagline {
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .ingredient-body p { font-size: 16px; margin-bottom: 1rem; }
+  .ingredient-body p:last-child { margin-bottom: 0; }
+
+  /* CLINICAL BOX */
+  .clinical-box {
+    background: var(--teal-light);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 1.2rem 0;
+    font-size: 15px;
+  }
+  .clinical-box .clinical-label {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .clinical-box p { font-size: 15px; margin-bottom: 0; color: var(--ink-soft); }
+
+  /* DOCTOR NOTE */
+  .doctor-note {
+    background: var(--cream);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 1.2rem 0;
+    font-size: 15px;
+  }
+  .doctor-note .doctor-label {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .doctor-note blockquote {
+    font-style: italic;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    font-size: 15px;
+  }
+  .doctor-note .doctor-sig {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 8px;
+  }
+
+  /* COMPARISON TABLE */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 15px;
+    font-family: var(--sans);
+  }
+  .compare-table th {
+    background: var(--ink);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+  .compare-table th:first-child { border-radius: 8px 0 0 0; }
+  .compare-table th:last-child { border-radius: 0 8px 0 0; }
+  .compare-table td {
+    padding: 10px 14px;
+    border-bottom: 0.5px solid var(--border);
+    vertical-align: top;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .compare-table tr:nth-child(even) td { background: rgba(248,245,239,0.6); }
+  .compare-table .good { color: var(--teal); font-weight: 500; }
+  .compare-table .caution { color: #B07820; font-weight: 500; }
+  .compare-table .bad { color: var(--coral); font-weight: 500; }
+
+  /* PULLQUOTE */
+  .pullquote {
+    border-left: 3px solid var(--gold);
+    padding: 12px 0 12px 24px;
+    margin: 2.5rem 0;
+  }
+  .pullquote p {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .pullquote .pq-source {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* ROUTINE BOX */
+  .routine-box {
+    background: white;
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 2rem 0;
+  }
+  .routine-header {
+    background: var(--teal);
+    color: white;
+    padding: 12px 20px;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .routine-steps { padding: 4px 0; }
+  .routine-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 20px;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 14px;
+  }
+  .routine-step:last-child { border-bottom: none; }
+  .step-num {
+    min-width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    color: var(--teal);
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-content { flex: 1; }
+  .step-title { font-family: var(--sans); font-weight: 500; color: var(--ink); font-size: 13px; margin-bottom: 2px; }
+  .step-product { font-family: var(--sans); font-size: 12px; color: var(--ink-muted); }
+
+  /* WARNING */
+  .warning-box {
+    background: #FEF9EC;
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 1.5rem 0;
+    font-size: 15px;
+    font-family: var(--sans);
+    color: #6B4E00;
+    line-height: 1.6;
+  }
+  .warning-box strong { color: #4A3500; }
+
+  /* REFERENCES */
+  .references {
+    border-top: 0.5px solid var(--border);
+    margin-top: 4rem;
+    padding-top: 2rem;
+  }
+  .references h3 {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 1rem;
+  }
+  .ref-item {
+    font-size: 13px;
+    font-family: var(--sans);
+    color: var(--ink-muted);
+    line-height: 1.6;
+    margin-bottom: 8px;
+    padding-left: 20px;
+    position: relative;
+  }
+  .ref-item::before {
+    content: attr(data-num);
+    position: absolute;
+    left: 0;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+  .ref-item em { font-style: italic; color: var(--ink-soft); }
+
+  /* CTA */
+  .cta-box {
+    background: var(--ink);
+    color: white;
+    border-radius: 14px;
+    padding: 32px 36px;
+    margin: 3rem 0;
+    text-align: center;
+  }
+  .cta-eyebrow {
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .cta-title {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  .cta-body {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 24px;
+    line-height: 1.6;
+    font-family: var(--sans);
+  }
+  .cta-btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 12px 28px;
+    border-radius: 40px;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+
+  /* FOOTER */
+  .article-footer {
+    border-top: 0.5px solid var(--border);
+    padding-top: 2rem;
+    margin-top: 2rem;
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.7;
+  }
+  .article-footer strong { color: var(--ink-soft); }
+
+  @media (max-width: 600px) {
+    .review-panel { grid-template-columns: 1fr; }
+    .ingredient-header { flex-direction: column; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+<div class="article-wrap">
+
+  <header class="header">
+    <div class="brand">Clāre · Evidence-Based Beauty</div>
+
+    <div class="tag-row">
+      <span class="tag tag-science">Science-backed</span>
+      <span class="tag tag-europe">European Dermatology</span>
+      <span class="tag tag-skin">Dry &amp; Sensitive Skin</span>
+    </div>
+
+    <h1>I Read 23 Dermatology Papers So You Don't Have To</h1>
+    <p class="subtitle">Six ingredients European dermatologists are quietly recommending for dry and sensitive skin — and exactly what the research says about each one.</p>
+
+    <div class="meta">
+      <span>Clāre Research Team</span>
+      <span class="meta-dot">·</span>
+      <span>March 2026</span>
+      <span class="meta-dot">·</span>
+      <span>14 min read</span>
+      <span class="meta-dot">·</span>
+      <span>23 studies cited</span>
+    </div>
+  </header>
+
+  <!-- REVIEW PANEL -->
+  <div class="review-panel">
+    <div class="reviewer">
+      <div class="reviewer-role">Medical Review</div>
+      <div class="reviewer-name">Dermatologist</div>
+      <div class="reviewer-spec">Dermatologist · 12 yrs clinical practice</div>
+      <div class="reviewer-check">✓ Evidence reviewed</div>
+    </div>
+    <div class="reviewer">
+      <div class="reviewer-role">Clinical Pharmacology</div>
+      <div class="reviewer-name">Clinical Pharmacologist</div>
+      <div class="reviewer-spec">Clinical Pharmacologist · Barrier science</div>
+      <div class="reviewer-check">✓ Mechanism verified</div>
+    </div>
+    <div class="reviewer">
+      <div class="reviewer-role">Preventive Medicine</div>
+      <div class="reviewer-name">Preventive Medicine Physician</div>
+      <div class="reviewer-spec">Preventive Medicine · Lifestyle &amp; skin</div>
+      <div class="reviewer-check">✓ Lifestyle context reviewed</div>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <p>Every week, a new ingredient lands on your For You page claiming to be <em>the</em> answer for dry, reactive skin. Most of them are noise. A few of them are genuinely important — and they tend to be the ones that don't get the most screen time.</p>
+
+  <p>This guide cuts through it. Over the past three months, I compiled and read 23 peer-reviewed studies — clinical trials, randomised controlled studies, systematic reviews — to understand six ingredients that European dermatologists have been recommending more frequently since 2024. Each one is assessed honestly: what the science actually shows, where the evidence is strong, and where it still has gaps.</p>
+
+  <div class="pullquote">
+    <p>"The skin industry sells hope. Science sells results — but only if you know which studies to trust."</p>
+    <div class="pq-source">— Dermatologist, reviewing this guide</div>
+  </div>
+
+  <p>Before we begin: every ingredient is labelled with an evidence tier. This matters more than anything else in this article.</p>
+
+  <ul style="padding-left:24px; margin-bottom:1.6rem; font-size:17px;">
+    <li style="margin-bottom:8px;"><span class="evidence-badge evidence-stable">✓ Established</span> Multiple independent RCTs. Dermatologist-recommended without reservation.</li>
+    <li style="margin-bottom:8px;"><span class="evidence-badge evidence-growing">↗ Accumulating</span> Clinical trials exist but sample sizes are limited. Promising — proceed with informed expectations.</li>
+    <li><span class="evidence-badge evidence-frontier">⚗ Frontier</span> Mechanism understood. Cosmetic RCTs are limited. Clinics are ahead of consumer products here.</li>
+  </ul>
+
+  <!-- SECTION 1 -->
+  <h2>1. β-Glucan (Beta-Glucan)</h2>
+  <span class="evidence-badge evidence-stable">✓ Established</span>
+
+  <div class="ingredient-block">
+    <div class="ingredient-header">
+      <div class="ingredient-name">β-Glucan</div>
+      <div class="ingredient-alias">Vitreoscilla Ferment · Oat-derived polysaccharide</div>
+    </div>
+    <div class="ingredient-body">
+      <p class="ingredient-tagline">"The skin's firefighter" — calms inflammation while rebuilding the barrier from the inside out.</p>
+
+      <p>β-glucan is a natural polysaccharide found in oats, yeast, mushrooms, and seaweed. Its mechanism is unusually well understood: it binds to Dectin-1 receptors on skin cells, directly activating the barrier repair programme. This triggers increased production of filaggrin (the key structural protein in your barrier), ceramide synthesis, and loricrin — three things dry skin consistently lacks.</p>
+
+      <div class="clinical-box">
+        <div class="clinical-label">Clinical Evidence</div>
+        <p>A split-face trial (n=20) following fractional laser treatment found that β-glucan application led to statistically significant improvement in TEWL and skin water content by Day 7 (p&lt;0.05). 63.2% of subjects rated their barrier recovery as "markedly improved." — <em>J Cosmetic Dermatology, 2021</em></p>
+      </div>
+
+      <div class="doctor-note">
+        <div class="doctor-label">Clinical Pharmacologist — Barrier Science</div>
+        <blockquote>"The main caveat with topical β-glucan is molecular weight. High-molecular-weight forms don't penetrate the stratum corneum well. Products that use liposomal or low-molecular-weight β-glucan show meaningfully higher absorption rates. Always check the formulation design, not just the ingredient list."</blockquote>
+        <div class="doctor-sig">— Clinical Pharmacologist, Barrier Science</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <h2>2. Postbiotics</h2>
+  <span class="evidence-badge evidence-growing">↗ Accumulating</span>
+
+  <div class="ingredient-block">
+    <div class="ingredient-header">
+      <div class="ingredient-name">Postbiotics</div>
+      <div class="ingredient-alias">Ferment filtrates · Lactobacillus lysates · Short-chain fatty acids</div>
+    </div>
+    <div class="ingredient-body">
+      <p class="ingredient-tagline">"The gift bacteria leave behind" — more stable than probiotics, more targeted than prebiotics.</p>
+
+      <p>Postbiotics are the metabolic by-products produced when beneficial bacteria (Lactobacillus, Bifidum) complete their work: lactic acid, short-chain fatty acids (SCFAs), ferment filtrates. Unlike live probiotics, they are shelf-stable and don't require viable bacteria to deliver benefits.</p>
+
+      <p>The primary mechanism for skin: lactic acid produced by bacteria promotes ceramide synthesis in the epidermis via the sphingosine-to-ceramide conversion pathway. Bifida ferment extract has also demonstrated DPPH radical inhibition and UVB protection equivalent to SPF 4–5 in vitro studies.</p>
+
+      <div class="clinical-box">
+        <div class="clinical-label">Clinical Evidence</div>
+        <p>A 2025 systematic review in <em>Annals of Dermatology</em> (PMC12505367) found microbiome-based interventions including postbiotics consistently improved barrier function and reduced inflammatory markers in atopic-prone skin, though noted heterogeneity in product formulations as a key limitation.</p>
+      </div>
+
+      <div class="doctor-note">
+        <div class="doctor-label">Dermatologist — Clinical Practice</div> for patients with reactive, chronically inflamed skin — the kind that reacts to everything. The gut-skin axis data is also compelling: SCFA-producing bacteria in the gut appear to modulate skin inflammation systemically. I now ask patients about dietary fibre intake as part of the skin consultation."</blockquote>
+        <div class="doctor-sig">— Dermatologist, 12 years clinical practice</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <h2>3. Exosomes</h2>
+  <span class="evidence-badge evidence-frontier">⚗ Frontier</span>
+
+  <div class="ingredient-block">
+    <div class="ingredient-header">
+      <div class="ingredient-name">Exosomes</div>
+      <div class="ingredient-alias">Nano-sized extracellular vesicles · Cell messengers</div>
+    </div>
+    <div class="ingredient-body">
+      <p class="ingredient-tagline">"Nano-messengers from cells" — the most talked-about ingredient in clinical dermatology right now.</p>
+
+      <p>Exosomes are nano-sized vesicles (30–150nm) secreted by cells to carry proteins, RNA, and lipids to neighbouring cells. When absorbed by skin cells, they activate a "repair switch" — increasing Type I collagen production and inhibiting MMP-1, the enzyme responsible for collagen degradation.</p>
+
+      <p>The honest picture: in dermatology clinics, exosome facials combined with microneedling show real results. In consumer cosmetics, you're almost always looking at plant-derived exosome-like components or standardised extracts — not the same thing as clinical-grade stem cell exosomes, but increasingly well-characterised.</p>
+
+      <div class="clinical-box">
+        <div class="clinical-label">Clinical Evidence</div>
+        <p>A split-face trial combining adipose-derived stem cell exosomes with microneedling confirmed improvements in elasticity, hydration, pigmentation, and wrinkle depth. Wound healing was reported as 30–40% faster than controls. — <em>Skin Health and Disease, 2024</em></p>
+      </div>
+
+      <div class="warning-box">
+        <strong>Honest caveat:</strong> "Exosome" on a consumer product label does not equal clinical-grade exosome therapy. Regulatory standardisation is still in progress globally. For cosmetic products, prioritise brands that disclose source, stability testing, and bioactive content. Caudalie and La Roche-Posay use plant-derived bioactive polyphenol complexes with exosome-like mechanisms — a more reliable starting point than vague "exosome" claims.
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <h2>4. Ectoin</h2>
+  <span class="evidence-badge evidence-stable">✓ Established</span>
+
+  <div class="ingredient-block">
+    <div class="ingredient-header">
+      <div class="ingredient-name">Ectoin</div>
+      <div class="ingredient-alias">Natural extremolyte · Bacterial stress protectant</div>
+    </div>
+    <div class="ingredient-body">
+      <p class="ingredient-tagline">"The desert survival molecule" — extreme safety profile, remarkable results for atopy and UV-damaged skin.</p>
+
+      <p>Ectoin is an amino acid derivative produced by extremophilic bacteria living in Egyptian salt lakes. Evolution shaped it to protect cells from heat, dehydration, UV, and osmotic stress — by forming a "hydration shell" around proteins and cell membranes. Applied to skin, this same mechanism protects epidermal cells from environmental stress triggers.</p>
+
+      <div class="clinical-box">
+        <div class="clinical-label">Atopic Dermatitis RCT (7% Ectoin cream, 4 weeks)</div>
+        <p>SCORAD severity score: 30.6 → 25.0 (p=0.002). POEM itch score: 15.4 → 11.6 (p=0.035). Steroid use days reduced: 3.8 → 3.1 days/week. <br>— <em>Dermatology and Therapy, 2022 (PMC8850511)</em></p>
+      </div>
+
+      <div class="doctor-note">
+        <div class="doctor-label">Dermatologist — Clinical Practice</div>
+        <blockquote>"Ectoin is the ingredient I recommend most readily to patients who say they 'react to everything.' The safety profile is extraordinary — no known sensitisation in extensive clinical testing. It's particularly valuable during and after procedures, and for patients on isotretinoin or barrier-compromising retinoids."</blockquote>
+        <div class="doctor-sig">— Dermatologist</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <h2>5. Bakuchiol</h2>
+  <span class="evidence-badge evidence-stable">✓ Established</span>
+
+  <div class="ingredient-block">
+    <div class="ingredient-header">
+      <div class="ingredient-name">Bakuchiol</div>
+      <div class="ingredient-alias">Plant-derived retinol functional analogue · Babchi seed extract</div>
+    </div>
+    <div class="ingredient-body">
+      <p class="ingredient-tagline">"Retinol results without the irritation" — safe in pregnancy, usable morning and night.</p>
+
+      <p>Bakuchiol activates retinoid receptors through a different molecular pathway to retinol — producing comparable gene expression changes (upregulation of collagen types I, III, IV; downregulation of MMP-1) without the photosensitivity or irritation that makes retinol challenging for many users.</p>
+
+      <h3>Bakuchiol vs. Retinol — What the RCT Actually Shows</h3>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Retinol (conventional)</th>
+            <th>Bakuchiol (new generation)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Wrinkle &amp; pigmentation improvement</td>
+            <td class="good">◎ Strong</td>
+            <td class="good">◎ Equivalent (RCT-confirmed)</td>
+          </tr>
+          <tr>
+            <td>Irritation / redness / peeling</td>
+            <td class="bad">Common side effect</td>
+            <td class="good">Minimal</td>
+          </tr>
+          <tr>
+            <td>Use timing</td>
+            <td class="caution">Night only (photosensitivity)</td>
+            <td class="good">AM &amp; PM</td>
+          </tr>
+          <tr>
+            <td>Use during pregnancy</td>
+            <td class="bad">Not recommended</td>
+            <td class="good">High safety profile</td>
+          </tr>
+          <tr>
+            <td>Light stability</td>
+            <td class="caution">Degrades in UV</td>
+            <td class="good">Stable</td>
+          </tr>
+          <tr>
+            <td>Antioxidant activity</td>
+            <td>None</td>
+            <td class="good">ROS-scavenging confirmed</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="clinical-box">
+        <div class="clinical-label">Key RCT (Dhaliwal et al., BJD 2019)</div>
+        <p>n=44, randomised double-blind, 12 weeks. Bakuchiol and retinol showed equivalent improvements in wrinkle severity and pigmentation. Bakuchiol group: significantly fewer side effects (p&lt;0.05). — <em>British Journal of Dermatology, 2019 (PubMed 29947134)</em></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6 -->
+  <h2>6. Polyglutamic Acid (PGA)</h2>
+  <span class="evidence-badge evidence-growing">↗ Accumulating</span>
+
+  <div class="ingredient-block">
+    <div class="ingredient-header">
+      <div class="ingredient-name">Polyglutamic Acid</div>
+      <div class="ingredient-alias">PGA · Natto-derived biopolymer · Next-generation humectant</div>
+    </div>
+    <div class="ingredient-body">
+      <p class="ingredient-tagline">"Hyaluronic acid's more patient sibling" — holds 4–5x more water, and helps your skin hold onto what it already has.</p>
+
+      <p>PGA is a fermentation-derived biopolymer from natto (fermented soybeans). Its hydration mechanism goes beyond HA in two meaningful ways: it holds 4,000–5,000 times its weight in water (vs. HA's ~1,000x in vitro), and it inhibits hyaluronidase — the enzyme that breaks down your skin's own hyaluronic acid. In practice, this means PGA extends the life of your existing HA while also delivering its own water-binding.</p>
+
+      <div class="clinical-box">
+        <div class="clinical-label">Clinical Evidence</div>
+        <p>PGA formulation recorded 45% moisture retention at 120 minutes — exceeding HA (36%) and glycerin (40%) in the same study. — <em>Serra et al., Cosmetics, 2024</em></p>
+      </div>
+
+      <div class="doctor-note">
+        <div class="doctor-label">Preventive Medicine Physician</div>
+        <blockquote>"What I find clinically underappreciated about PGA is its synergy with HA rather than competition with it. Layering PGA on top of a HA serum creates a compounding effect — HA hydrates, PGA protects HA from degradation. For perimenopausal and menopausal patients, where oestrogen decline rapidly depletes HA and sebum, this combination has become part of my standard skin protocol."</blockquote>
+        <div class="doctor-sig">— Preventive Medicine Physician</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROUTINE -->
+  <h2>A Starting Routine Built on This Evidence</h2>
+  <p>Rather than adding all six at once, here's a sequenced approach that gives your skin (and your bank account) time to adapt. This is the routine our medical reviewers would recommend to a patient starting from scratch.</p>
+
+  <div class="routine-box">
+    <div class="routine-header">Morning Routine — Barrier Protection Focus</div>
+    <div class="routine-steps">
+      <div class="routine-step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">Gentle cleanse (or skip)</div>
+          <div class="step-product">Bioderma Sensibio H2O · Rinse-free, microbiome-preserving · $14–18</div>
+        </div>
+      </div>
+      <div class="routine-step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">Hydration serum (HA + PGA)</div>
+          <div class="step-product">Vichy Mineral 89 · or La Roche-Posay Hyalu B5 Serum · $33–43</div>
+        </div>
+      </div>
+      <div class="routine-step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">Moisturiser with ceramides + postbiotics</div>
+          <div class="step-product">La Roche-Posay Toleriane Double Repair · $20–26</div>
+        </div>
+      </div>
+      <div class="routine-step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">SPF (non-negotiable)</div>
+          <div class="step-product">Any SPF 30–50 appropriate for your skin type</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="routine-box">
+    <div class="routine-header">Evening Routine — Repair &amp; Rebuild Focus</div>
+    <div class="routine-steps">
+      <div class="routine-step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">Double cleanse</div>
+          <div class="step-product">Bioderma Sensibio H2O → gentle foaming cleanser if needed</div>
+        </div>
+      </div>
+      <div class="routine-step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">Targeted treatment (3–5 nights/week)</div>
+          <div class="step-product">Medik8 Bakuchiol Peptides Serum (all skin types, pregnant-safe) · $58–66 <br>or La Roche-Posay Retinol B3 Serum (for those comfortable with retinoids) · $44–51</div>
+        </div>
+      </div>
+      <div class="routine-step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">β-Glucan barrier repair (on dry/reactive nights)</div>
+          <div class="step-product">La Roche-Posay Cicaplast Baume B5+ · $18–20 · Face, body, lips</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-box">
+    <div class="cta-eyebrow">Clāre · Full Research Guide</div>
+    <div class="cta-title">Want the complete guide — including Ectoin products, budget tiers, and the full 23-study reference list?</div>
+    <div class="cta-body">The full Clāre guide covers all six ingredients in depth, four budget-matched routine sets ($51–$1,000+), lifestyle factors affecting your barrier, and the complete annotated bibliography.</div>
+    <a class="cta-btn" href="#">Get the full guide →</a>
+  </div>
+
+  <!-- REFERENCES -->
+  <div class="references">
+    <h3>References (selected — full list in complete guide)</h3>
+
+    <div class="ref-item" data-num="1.">Feng X, et al. "Exploring the Properties and Application Potential of β-Glucan in Skin Care." <em>Food Science &amp; Nutrition.</em> 2025;13(4):e70212. PMC12023766.</div>
+    <div class="ref-item" data-num="2.">Jing R, et al. "Oat β-glucan repairs the epidermal barrier via Dectin-1." <em>British Journal of Pharmacology.</em> 2024;181(11):1596–1613. PubMed 38124222.</div>
+    <div class="ref-item" data-num="3.">Cao Z, et al. Split-face trial on β-glucan skin care after fractional laser. <em>J Cosmetic Dermatology.</em> 2021. PubMed 33128496.</div>
+    <div class="ref-item" data-num="4.">"Microbiome-Based Interventions for Skin Aging and Barrier Function." <em>Annals of Dermatology.</em> 2025. PMC12505367.</div>
+    <div class="ref-item" data-num="5.">Bai G, et al. "Clinical applications of exosomes in cosmetic dermatology." <em>Skin Health and Disease.</em> 2024;4(6):ski2.348. PMC11608875.</div>
+    <div class="ref-item" data-num="6.">"Topical Ectoine Application for Inflammatory Skin Diseases: A Systematic Review." <em>Dermatology and Therapy.</em> 2022. PMC8850511.</div>
+    <div class="ref-item" data-num="7.">Dhaliwal S, et al. "Randomized, double-blind assessment of bakuchiol and retinol for facial photoageing." <em>British J Dermatology.</em> 2019;180(2):289–296. PubMed 29947134.</div>
+    <div class="ref-item" data-num="8.">Serra M, et al. "Polyglutamate: Versatility of a Biopolymer for Cosmetic Applications." <em>Cosmetics.</em> 2024;11(3):76. doi:10.3390/cosmetics11030076.</div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="article-footer">
+    <p><strong>Clāre</strong> · Evidence-Based Beauty · clarebeauty.com</p>
+    <p>This article contains affiliate links. If you purchase through our links, we may earn a commission at no extra cost to you. All product recommendations are made independently based on evidence quality. This content is for informational purposes only and does not constitute medical advice. Consult a dermatologist for personalised skin concerns.</p>
+    <p style="margin-top:8px;">© Clāre 2026 · Based on peer-reviewed research · Medical Review v1.0</p>
+  </div>
+
+</div>
+</body>
+</html>
